@@ -1,0 +1,24 @@
+#carregar pacotes
+library(terra)
+library(sf)
+
+#carreagar arquivos
+
+ndwi<- rast("/home/inacio/Documentos/New folder/2025_9_30_Sentinel_S2C_NDWI.NDWI.tif")
+area<- st_read("/home/inacio/Documentos/New folder/Polygons.kml")
+
+#converter sf em spatvector
+areav<- vect(area)
+
+Mapear
+plot(ndwi)
+
+library(pals)
+#colocar paleta de cores
+paleta<- rev(kovesi.rainbow_bgyr_35_85_c73 ( n = 5 ))
+
+library(tmap)
+#mapa com tmap
+tmap_mode("plot")
+mapa<- tm_shape( ndwisuav)+tm_raster(title = "Monthly NDWI", palette=paleta)
+  
